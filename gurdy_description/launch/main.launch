@@ -5,7 +5,7 @@
     <arg name="debug" default="false"/>
     <arg name="gui" default="true"/>
     <arg name="headless" default="false"/>
-    <arg name="pause" default="true"/>  <!-- Start Gazebo with a blank world -->
+    <arg name="pause" default="false"/>  <!-- Start Gazebo with a blank world -->
     <include file="$(find gazebo_ros)/launch/empty_world.launch">
         <arg name="world_name" value="$(find spawn_robot_tools_pkg)/worlds/model.world"/>
         <arg name="debug" value="$(arg debug)" />
@@ -15,7 +15,7 @@
         <arg name="headless" value="$(arg headless)"/>
     </include>
 
-    <group ns="gurdy">
-      <include file="$(find gurdy_description)/launch/spawn_with_controlers_gurdy.launch"/>
-    </group>
+
+    <include file="$(find gurdy_description)/launch/gurdy_complete.launch"/>
+
 </launch>

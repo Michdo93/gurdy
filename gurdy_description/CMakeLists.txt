@@ -17,6 +17,7 @@ find_package(catkin REQUIRED COMPONENTS
   spawn_robot_tools_pkg
   std_msgs
   sensor_msgs
+  xacro
 )
 
 ## System dependencies are found with CMake's conventions
@@ -111,7 +112,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES gurdy_description
-#  CATKIN_DEPENDS controller_manager gazebo_ros joint_state_publisher robot_state_publisher rospy rviz spawn_robot_tools_pkg std_msgs sensor_msgs
+#  CATKIN_DEPENDS controller_manager gazebo_ros joint_state_publisher robot_state_publisher rospy rviz spawn_robot_tools_pkg std_msgs sensor_msgs xacro
 #  DEPENDS system_lib
 )
 
@@ -200,6 +201,10 @@ install(DIRECTORY launch
 )
 
 install(DIRECTORY models
+        DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
+)
+
+install(DIRECTORY robot
         DESTINATION ${CATKIN_PACKAGE_SHARE_DESTINATION}
 )
 
