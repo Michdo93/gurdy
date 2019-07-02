@@ -47,17 +47,27 @@ class gurdyJointMover(object):
             '/gurdy/upperlegM3_lowerlegM3_joint_position_controller/command',
             Float64,
             queue_size=1)
-        joint_states_topic_name = "/gurdy/joint_states"
-        rospy.Subscriber(joint_states_topic_name, JointState, self.gurdy_joints_callback)
-        gurdy_joints_data = None
-        while gurdy_joints_data is None:
-            try:
-                gurdy_joints_data = rospy.wait_for_message(joint_states_topic_name, JointState, timeout=5)
-            except:
-                rospy.logwarn("Time out " + str(joint_states_topic_name))
-                pass
 
-        self.gurdy_joint_dictionary = dict(zip(gurdy_joints_data.name, gurdy_joints_data.position))
+
+        self.joint_states_topic_name = "/gurdy/joint_states"
+        gurdy_joints_data = self._check_joint_states_ready()
+        if gurdy_joints_data is not None:
+            self.gurdy_joint_dictionary = dict(zip(gurdy_joints_data.name, gurdy_joints_data.position))
+            rospy.Subscriber(self.joint_states_topic_name, JointState, self.gurdy_joints_callback)
+
+
+    def _check_joint_states_ready(self):
+        self.joint_states = None
+        rospy.logdebug("Waiting for "+str(self.joint_states_topic_name)+" to be READY...")
+        while self.joint_states is None and not rospy.is_shutdown():
+            try:
+                self.joint_states = rospy.wait_for_message(self.joint_states_topic_name, JointState, timeout=5.0)
+                rospy.logdebug("Current "+str(self.joint_states_topic_name)+" READY=>")
+
+            except:
+                rospy.logerr("Current "+str(self.joint_states_topic_name)+" not ready yet, retrying")
+
+        return self.joint_states
 
     def move_gurdy_all_joints(self, upperlegM1_angle, upperlegM2_angle, upperlegM3_angle, lowerlegM1_value, lowerlegM2_value ,lowerlegM3_value):
         upperlegM1 = Float64()
