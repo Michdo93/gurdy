@@ -145,8 +145,8 @@ class gurdyJointMover(object):
         """
         joint_reading = self.gurdy_joint_dictionary.get(joint_name)
         if not joint_reading:
-            print "self.gurdy_joint_dictionary="+str(self.gurdy_joint_dictionary)
-            print "joint_name===>"+str(joint_name)
+            print("self.gurdy_joint_dictionary="+str(self.gurdy_joint_dictionary))
+            print("joint_name===>"+str(joint_name))
             assert "There is no data about that joint"
         clean_joint_reading = self.convert_angle_to_unitary(angle=joint_reading)
         clean_value = self.convert_angle_to_unitary(angle=value)
